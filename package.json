@@ -1,0 +1,20 @@
+{
+  "name": "future-me-app",
+  "version": "1.0.0",
+  "description": "Send a message to your future self",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^2.7.0",
+    "nodemailer": "^6.9.7",
+    "sqlite3": "^5.1.6"
+  }
+}

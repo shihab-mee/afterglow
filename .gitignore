@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+afterglow/node_modules/
+
+# Environment Variables & Secrets
+.env
+
+# Database & Uploads (Do not push user data to GitHub!)
+messages.db
+uploads/
+
+# Build outputs (Optional: un-comment if you want the cloud server to build it instead)
+# afterglow/dist/
+
+# Mac OS System Files
+.DS_Store

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dear Future Me</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <h1>Dear Future Me</h1>
+            </div>
+        </header>
+
+        <main class="three-col-layout">
+            
+            <!-- LEFT: Message Box & File Upload -->
+            <section class="col col-message card-green">
+                <div class="col-header">
+                    <h2>Write your message</h2>
+                    <p>What do you want to tell your future self?</p>
+                </div>
+                <textarea id="capsule-message" placeholder="Dear future me, I hope you have finally..." required></textarea>
+                
+                <div class="file-upload-wrapper">
+                    <label for="capsule-file" class="file-upload-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                        Attach File (Max 25MB)
+                    </label>
+                    <input type="file" id="capsule-file" accept="image/*, .pdf, .doc, .docx, .txt, .zip, .mp3, .mp4, .mov">
+                    <span id="file-name-display">No file chosen</span>
+                </div>
+            </section>
+
+            <!-- CENTER: Time & Delivery Options -->
+            <section class="col col-options card-blue">
+                <div class="col-header">
+                    <h2>Delivery Details</h2>
+                    <p>When and where should we send it?</p>
+                </div>
+                
+                <div class="input-group">
+                    <label>Deliver on (1 min to 2 years from now)</label>
+                    <input type="datetime-local" id="capsule-time" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Delivery Email</label>
+                    <input type="email" id="capsule-email" placeholder="you@example.com" required>
+                </div>
+
+                <button id="send-btn" class="btn-primary btn-dark">Seal & Send</button>
+                <div id="status-msg"></div>
+            </section>
+
+            <!-- RIGHT: Auth Prompt & Dashboard -->
+            <section class="col col-sidebar">
+                
+                <!-- State 1: Prompt (Not Logged In) -->
+                <div id="auth-prompt-panel" class="auth-panel card-pink">
+                    <div class="icon-circle pink-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <h3>Almost there!</h3>
+                    <p>Create an account to actually use the time capsule, attach files, and track your letters.</p>
+                    
+                    <div class="auth-buttons">
+                        <button id="show-signup" class="btn-primary btn-outline">Sign Up</button>
+                        <button id="show-login" class="btn-primary btn-text">Log In</button>
+                    </div>
+                </div>
+
+                <!-- State 2: Login Form -->
+                <div id="login-panel" class="auth-panel card-pink hidden">
+                    <h3>Welcome Back</h3>
+                    <form id="login-form">
+                        <input type="email" id="login-email" placeholder="Email Address" required>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button type="submit" class="btn-primary btn-outline">Sign In</button>
+                        <button type="button" id="back-to-prompt-1" class="btn-primary btn-text">Cancel</button>
+                        <div id="login-error" class="error-msg"></div>
+                    </form>
+                </div>
+
+                <!-- State 3: Sign Up Form -->
+                <div id="signup-panel" class="auth-panel card-pink hidden">
+                    <h3>Create Account</h3>
+                    <form id="signup-form">
+                        <input type="text" id="signup-name" placeholder="First Name" required>
+                        <input type="email" id="signup-email" placeholder="Email Address" required>
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                        <button type="submit" class="btn-primary btn-outline">Sign Up</button>
+                        <button type="button" id="back-to-prompt-2" class="btn-primary btn-text">Cancel</button>
+                        <div id="signup-error" class="error-msg"></div>
+                    </form>
+                </div>
+
+                <!-- State 4: User Dashboard (Logged In) -->
+                <div id="dashboard-panel" class="auth-panel card-yellow hidden">
+                    <div class="dash-header">
+                        <h3>Hello, <span id="dash-name">User</span></h3>
+                        <button id="logout-btn" class="btn-icon" title="Log out">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        </button>
+                    </div>
+                    
+                    <div class="dash-stats">
+                        <div class="stat">
+                            <span>Total</span>
+                            <strong id="dash-total">0</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Waiting</span>
+                            <strong id="dash-waiting">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="timeline-title">Your Letters</div>
+                    <div class="timeline-list" id="timeline-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
